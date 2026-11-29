@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T13:29:42+00:00",
+ "generatedAt": "2026-11-29T22:43:58+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -2874,12 +2874,12 @@
    "date": "2026-11-28"
   },
   "tbank": {
-   "sell": 88,
-   "at": "2026-11-29T13:29+00:00"
+   "sell": 87.7,
+   "at": "2026-11-29T22:44+00:00"
   }
  },
  "guests": {
-  "at": "2026-11-29T13:29:50+00:00",
+  "at": "2026-11-29T22:44:07+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -2917,45 +2917,6 @@
       }
      ],
      "unknown": 0
-    }
-   ],
-   "shenchzhen-avatar-furong-shanghai|2027-05-01": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 58
-      },
-      {
-       "g": "Ж",
-       "age": 58
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 57
-      }
-     ],
-     "unknown": 1
-    }
-   ],
-   "shenchzhen-avatar-furong-shanghai|2027-03-27": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 61
-      },
-      {
-       "g": "Ж",
-       "age": 62
-      }
-     ],
-     "unknown": 2
     }
    ],
    "pekin-avatar-shanghai-8-dney|2027-03-06": [
@@ -3002,6 +2963,30 @@
      "unknown": 0
     }
    ],
+   "shenchzhen-avatar-furong-shanghai|2027-05-01": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 57
+      }
+     ],
+     "unknown": 1
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 58
+      },
+      {
+       "g": "Ж",
+       "age": 58
+      }
+     ],
+     "unknown": 0
+    }
+   ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-06-04": [
     {
      "people": [
@@ -3038,6 +3023,17 @@
       {
        "g": "Ж",
        "age": 49
+      }
+     ],
+     "unknown": 0
+    }
+   ],
+   "ponyat-zhejiang-shanghai-hangzhou-expedition|2027-03-11": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 55
       }
      ],
      "unknown": 0
@@ -3089,15 +3085,19 @@
      "unknown": 0
     }
    ],
-   "ponyat-zhejiang-shanghai-hangzhou-expedition|2027-03-11": [
+   "shenchzhen-avatar-furong-shanghai|2027-03-27": [
     {
      "people": [
       {
        "g": "Ж",
-       "age": 55
+       "age": 61
+      },
+      {
+       "g": "Ж",
+       "age": 62
       }
      ],
-     "unknown": 0
+     "unknown": 2
     }
    ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
