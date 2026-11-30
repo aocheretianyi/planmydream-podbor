@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T22:43:58+00:00",
+ "generatedAt": "2026-11-30T08:37:13+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -2866,7 +2866,8 @@
   "south-china-chendu-chuntsin-yansho-guanchgou: новый тур или изменилась программа — нет ключа ANTHROPIC_API_KEY, автодописывание пропущено",
   "shenchzhen-avatar-furong-shanghai: новый тур или изменилась программа — нет ключа ANTHROPIC_API_KEY, автодописывание пропущено",
   "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen: новый тур или изменилась программа — нет ключа ANTHROPIC_API_KEY, автодописывание пропущено",
-  "sacura_mart_2027: новый тур или изменилась программа — нет ключа ANTHROPIC_API_KEY, автодописывание пропущено"
+  "sacura_mart_2027: новый тур или изменилась программа — нет ключа ANTHROPIC_API_KEY, автодописывание пропущено",
+  "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen 2027-03-15: оплатили 3, а на сайте занято 2 — уменьшить свободные места"
  ],
  "rates": {
   "cbr": {
@@ -2874,12 +2875,12 @@
    "date": "2026-11-28"
   },
   "tbank": {
-   "sell": 87.7,
-   "at": "2026-11-29T22:44+00:00"
+   "sell": 86.45,
+   "at": "2026-11-30T08:37+00:00"
   }
  },
  "guests": {
-  "at": "2026-11-29T22:44:07+00:00",
+  "at": "2026-11-30T08:37:21+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -3101,6 +3102,15 @@
     }
    ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 48
+      }
+     ],
+     "unknown": 0
+    },
     {
      "people": [
       {
