@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T02:14:50+00:00",
+ "generatedAt": "2026-12-08T14:46:53+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3412,12 +3412,12 @@
    "date": "2026-12-08"
   },
   "tbank": {
-   "sell": 88.9,
-   "at": "2026-12-08T02:14+00:00"
+   "sell": 86.8,
+   "at": "2026-12-08T14:46+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-08T02:14:57+00:00",
+  "at": "2026-12-08T14:47:01+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -3553,45 +3553,6 @@
      "unknown": 0
     }
    ],
-   "china-october2026|2027-10-14": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 59
-      },
-      {
-       "g": "Ж",
-       "age": 57
-      },
-      {
-       "g": "М",
-       "age": 60
-      },
-      {
-       "g": "Ж",
-       "age": 59
-      },
-      {
-       "g": "Ж",
-       "age": 58
-      },
-      {
-       "g": "Ж",
-       "age": 65
-      },
-      {
-       "g": "М",
-       "age": 57
-      },
-      {
-       "g": "Ж",
-       "age": null
-      }
-     ],
-     "unknown": 0
-    }
-   ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-06-04": [
     {
      "people": [
@@ -3640,6 +3601,17 @@
      "unknown": 0
     }
    ],
+   "pekin_xian_avatar_shanghay|2027-04-03": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 60
+      }
+     ],
+     "unknown": 0
+    }
+   ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
     {
      "people": [
@@ -3671,12 +3643,40 @@
      "unknown": 1
     }
    ],
-   "pekin_xian_avatar_shanghay|2027-04-03": [
+   "china-october2026|2027-10-14": [
     {
      "people": [
       {
        "g": "Ж",
+       "age": 59
+      },
+      {
+       "g": "Ж",
+       "age": 57
+      },
+      {
+       "g": "М",
        "age": 60
+      },
+      {
+       "g": "Ж",
+       "age": 59
+      },
+      {
+       "g": "Ж",
+       "age": 58
+      },
+      {
+       "g": "Ж",
+       "age": 65
+      },
+      {
+       "g": "М",
+       "age": 57
+      },
+      {
+       "g": "Ж",
+       "age": null
       }
      ],
      "unknown": 0
