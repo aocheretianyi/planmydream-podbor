@@ -905,7 +905,7 @@ function aviaText(t, r){
     const how = x.t ? `рейс${num ? ' ' + num : ''} ${x.t > 1 ? 'с пересадками' : 'с пересадкой'}${via}` : `прямой рейс${num ? ' ' + num : ''}`;
     return [head, how, x.d ? 'вылет ' + x.d : '', x.r ? 'прилёт ' + arrive(x.r) : '', x.hrs ? x.hrs + ' в пути' : '',
       'от ' + fmtRub(x.p) + ' на человека' + (x.bag ? ' (' + x.bag.split(' · ')[0] + ')' : '')].filter(Boolean).join(', ')
-      + '\nБилет: ' + (x.url || `https://www.aviasales.ru/search/${o}${ddmm(d)}${de}${pax}?marker=${TP_MARKER}`);
+      + `\nБилеты: https://www.aviasales.ru/search/${o}${ddmm(d)}${de}${pax}?marker=${TP_MARKER}`;   /* короткая ссылка поиска: ссылка «этот билет» — 380 знаков */
   };
   const legs = [leg('Туда', p.out, p.O, p.A, p.fromL, p.ap.arr), leg('Обратно', p.ret, p.D, p.B, p.ap.dep, p.backL)].filter(Boolean);
   if (!legs.length || !APRICES) return '';
