@@ -5,6 +5,9 @@
 по маршруту и FAQ «Прилёт в … / вылет из …»), и для основных городов России спрашивает у Travelpayouts
 (кэш цен Aviasales, Data API v3 prices_for_dates) самые дешёвые билеты в одну сторону на месяц.
 Сохраняет минимальную цену на нужные даты: туда — день начала и накануне, обратно — день окончания.
+Отдельно (№66) — лучший прямой рейс на те же даты (ключ «direct»): второй запрос с direct=true делается только для
+месяцев, где на нужную дату самый дешёвый билет — с пересадкой или цены нет. Если самый дешёвый и так прямой, он же и
+лучший прямой — в «direct» не дублируется. Направления, где запрос прямых не удался, — в «direct_err».
 
 Токен — только из переменной окружения TRAVELPAYOUTS_TOKEN (секрет GitHub), в файлы и логи не попадает.
 Запуск: GitHub Actions .github/workflows/avia.yml, раз в день.
@@ -126,17 +129,20 @@ def call(token, q):
                      f'Длина токена: {len(token)} (ожидается 32)')
 
 
-def month_prices(token, origin, dest, month, cache):
-    key = (origin, dest, month)
+def month_prices(token, origin, dest, month, cache, direct=False, failed=None):
+    """Лучшие цены по дням месяца. direct=True — только рейсы без пересадок (отдельный запрос)."""
+    key = (origin, dest, month, direct)
     if key in cache:
         return cache[key]
     q = urllib.parse.urlencode({'origin': origin, 'destination': dest, 'departure_at': month, 'one_way': 'true',
-                                'currency': 'rub', 'sorting': 'price', 'direct': 'false', 'limit': 1000})
+                                'currency': 'rub', 'sorting': 'price', 'direct': 'true' if direct else 'false', 'limit': 1000})
     best = {}
     for i in range(3):
         try:
             data = call(token, q)
             for x in data.get('data') or []:
+                if direct and x.get('transfers'):
+                    continue   # на случай, если API вернёт рейс с пересадкой в ответе «только прямые»
                 day = (x.get('departure_at') or '')[:10]
                 if day and (day not in best or x['price'] < best[day]['p']):
                     best[day] = ticket(x, dest)
@@ -145,6 +151,9 @@ def month_prices(token, origin, dest, month, cache):
             raise
         except Exception:
             time.sleep(5 * (i + 1))
+    else:
+        if failed is not None:
+            failed.add(key)
     time.sleep(0.4)
     cache[key] = best
     return best
@@ -171,26 +180,45 @@ def main():
             for o in ORIGINS:
                 need.setdefault((o, A), set()).update({s, s - dt.timedelta(days=1)})
                 need.setdefault((D, o), set()).add(e)
-    cache, prices = {}, {}
+    cache, prices, direct, failed = {}, {}, {}, set()
 
     def one(item):
         (o, d), dates = item
-        out = {}
+        out, dout, derr = {}, {}, False
         for month in sorted({x.strftime('%Y-%m') for x in dates}):
             best = month_prices(token, o, d, month, cache)
-            for x in dates:
-                if x.strftime('%Y-%m') == month and x.isoformat() in best:
-                    out[x.isoformat()] = best[x.isoformat()]
-        return f'{o}-{d}', out
+            mine = [x.isoformat() for x in dates if x.strftime('%Y-%m') == month]
+            for day in mine:
+                if day in best:
+                    out[day] = best[day]
+            # прямые — отдельным запросом, только если на какую-то из нужных дат самый дешёвый билет не прямой
+            wanted = [day for day in mine if day not in best or best[day].get('t')]
+            if wanted:
+                dbest = month_prices(token, o, d, month, cache, direct=True, failed=failed)
+                if (o, d, month, True) in failed:
+                    derr = True
+                for day in wanted:
+                    if day in dbest:
+                        dout[day] = dbest[day]
+        return f'{o}-{d}', out, dout, derr
 
+    derrs = []
     with ThreadPoolExecutor(max_workers=3) as ex:   # 3 потока: ~45 городов за несколько минут, без перегрузки API
-        for k, out in ex.map(one, sorted(need.items())):
+        for k, out, dout, derr in ex.map(one, sorted(need.items())):
             if out:
                 prices[k] = out
-    calls = len(cache)
-    OUT.write_text(json.dumps({'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
-                               'origins': ORIGINS, 'prices': prices}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print('направлений:', len(need), 'запросов:', calls, 'с ценами:', len(prices), 'дат с ценой:', sum(len(v) for v in prices.values()))
+            if dout:
+                direct[k] = dout
+            if derr:
+                derrs.append(k)
+    calls, dcalls = len(cache), sum(1 for key in cache if key[3])
+    res = {'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'origins': ORIGINS, 'prices': prices, 'direct': direct}
+    if derrs:
+        res['direct_err'] = derrs
+    OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('направлений:', len(need), 'запросов:', calls, '(из них за прямыми:', str(dcalls) + ')', 'с ценами:', len(prices),
+          'дат с ценой:', sum(len(v) for v in prices.values()), 'дат с отдельным прямым:', sum(len(v) for v in direct.values()),
+          'сбоев запроса прямых:', len(derrs))
 
 
 if __name__ == '__main__':

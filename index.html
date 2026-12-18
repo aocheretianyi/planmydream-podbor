@@ -117,6 +117,13 @@ body.no-filters #filters, body.no-results #results{display:none}
 .mmore small{font-size:11.5px;color:var(--muted)}
 .mmore:hover{border-color:var(--accent);background:var(--accent-soft)}
 .mform .mchk{grid-column:1/-1;flex-direction:row;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);cursor:pointer}
+.mseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:2px}
+.mseg button{flex:1 1 auto;white-space:nowrap;font:inherit;font-size:13px;border:0;background:var(--bg);color:var(--ink);padding:6px 8px;cursor:pointer}
+.mseg button+button{border-left:1px solid var(--line)}
+.mseg button:hover{background:var(--accent-soft)}
+.mseg button[aria-pressed="true"]{background:var(--accent);color:#fff;cursor:default}
+.mseg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mseg button[aria-pressed="true"]:focus-visible{outline-color:#fff}
 .leg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
 .leg .lh{font-size:12px;color:var(--muted)}
 .leg .lh b{color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
@@ -226,6 +233,8 @@ mark{background:#fff0b3;border-radius:3px}
 .btn{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;white-space:nowrap}
 .btn.ghost{background:var(--chip);color:var(--ink);font-weight:500}
 .btn.done{background:var(--ok)}
+.btn.ghost.done{color:#fff}
+.mact .btn:disabled{opacity:.5;cursor:default}
 .pbar{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:8px 0 6px;background:var(--panel);white-space:normal}
 .pbar .hint{margin:0;flex:1}
 .icopy{border:0;background:none;color:var(--accent);padding:4px;border-radius:6px;display:inline-flex;line-height:0}
@@ -721,6 +730,7 @@ function copyable(k, t, r){
     return {text: calc + tight(t.payment)+(t.extras?'\n\nДополнительные услуги:\n'+tight(t.extras):''), note:'Суммы — по сегодняшнему курсу; порядок оплаты — со страницы тура'};
   }
   if(k==='prog'){ const c = contractText(t, r); return {text:c.text, note: c.contract ? 'Как в договоре (из таблицы)'+(c.redated?', даты пересчитаны под выбранный заезд':'') : 'В таблице нет расписания «как в договоре» — программа с сайта'}; }
+  if(k==='avia') return {text:aviaText(t, r), note:''};
   if(k==='msg') return r ? {text:r.message, note:`Для заезда ${fmtD(r.start)}–${fmtD(r.end)}, данные — с сайта`} : {text:'', note:'Нет открытых дат'};
   if(k==='hotels'){
     const list = t.hotelsSheet || [], key = r ? iso(r.start)+'_'+iso(r.end) : '';
@@ -788,8 +798,12 @@ const AP = {OVB:'Новосибирск',PEK:'Пекин',PKX:'Пекин',IKT:'
   TFU:'Чэнду',CTU:'Чэнду',HRB:'Харбин',CKG:'Чунцин',XIY:'Сиань',CAN:'Гуанчжоу',AUH:'Абу-Даби',IST:'Стамбул',SAW:'Стамбул',GYD:'Баку',WUH:'Ухань',
   BAX:'Барнаул',ALA:'Алматы',NQZ:'Астана',TBS:'Тбилиси',HAK:'Хайкоу',YIN:'Инин',KUL:'Куала-Лумпур',EVN:'Ереван',KHV:'Хабаровск',IKA:'Тегеран',
   DEL:'Дели',DOH:'Доха',FRU:'Бишкек',LED:'Санкт-Петербург',KZN:'Казань',UFA:'Уфа',HKG:'Гонконг',SZX:'Шэньчжэнь',KMG:'Куньмин',UUD:'Улан-Удэ',HTA:'Чита'};
-function ticketInfo(o, d, date){
-  const x = APRICES && APRICES.prices && APRICES.prices[`${o}-${d}`] && APRICES.prices[`${o}-${d}`][isoD(date)];
+/* №66: прямые рейсы. В новом avia_prices.json есть ключ direct — лучший прямой на дату, если самый дешёвый билет с пересадкой.
+   Самый дешёвый без пересадок (t = 0) сам и есть лучший прямой. В старом файле ключа direct нет — переключателя тоже нет. */
+const hasDirect = () => !!(APRICES && APRICES.direct && typeof APRICES.direct === 'object');
+function ticketInfo(o, d, date, direct){
+  const k = `${o}-${d}`, day = isoD(date), all = APRICES && APRICES.prices && APRICES.prices[k] && APRICES.prices[k][day];
+  const x = !direct ? all : all && !all.t ? all : (APRICES.direct[k] && APRICES.direct[k][day]) || null;
   if (!x) return null;
   const l = String(x.l || '');
   // багаж — из ключа тарифа (static_fare_key): L0 — без багажа, L1_<мест>_<кг> — включён; H1/H0 — ручная кладь
@@ -847,11 +861,13 @@ function aviaMini(t, r){
   const trip = (dc, ac, dd, rd) => `https://ru.trip.com/flights/showfarefirst?dcity=${dc.toLowerCase()}&acity=${ac.toLowerCase()}&ddate=${isoD(dd)}${rd ? `&rdate=${isoD(rd)}&triptype=rt` : '&triptype=ow'}&class=y&quantity=${ad}${ch ? `&childqty=${ch}` : ''}&locale=ru-RU&curr=RUB`;
   const simple = p.O === p.B && p.A === p.D;
   const a = (txt, url, cls) => `<a class="${cls || 'ml'}" href="${esc(url)}" target="_blank" rel="noopener">${txt}</a>`;
+  const direct = hasDirect() && !!avia.direct;
+  const seg = hasDirect() ? `<div class="mseg" role="group" aria-label="Какие рейсы показывать"><button type="button" id="avall" aria-pressed="${direct ? 'false' : 'true'}">Все</button><button type="button" id="avdir" aria-pressed="${direct ? 'true' : 'false'}">Только прямые</button></div>` : '';
   const card = (h, sub, d, o, de, fromN, toN) => {
-    const x = ticketInfo(o, de, d);
+    const x = ticketInfo(o, de, d, direct);
     const links = [x && x.url ? a('этот билет ↗', x.url) : '', a('Aviasales ↗', as(`${o}${ddmm(d)}${de}${pax}`)), a('Trip.com ↗', trip(o, de, d))].filter(Boolean).join('');
     if (!x) return `<div class="leg"><div class="lh"><b>${h}</b> · ${dShow(d)}${sub}</div><div class="lroute">${esc(fromN)} → ${esc(toN)}</div>
-      <div class="nop">Цены в кэше на эту дату нет — смотрите по ссылкам.</div><div class="lnk">${links}</div></div>`;
+      <div class="nop">${noDirect(o, de, d, direct) ? 'Прямых рейсов на эту дату нет.' : 'Цены в кэше на эту дату нет — смотрите по ссылкам.'}</div><div class="lnk">${links}</div></div>`;
     return `<div class="leg"><div class="lh"><b>${h}</b> · ${dShow(d)}${sub}</div>
       <div class="ltime"><span><b>${esc(x.d || '—')}</b> ${esc(x.oa || o)}</span><span class="arr">→</span><span><b>${esc(x.r || '—')}</b> ${esc(x.da || de)}</span></div>
       <div class="lroute">${esc(fromN)} → ${esc(toN)}${x.hrs ? ' · ' + x.hrs + ' в пути' : ''}</div>
@@ -861,11 +877,36 @@ function aviaMini(t, r){
   };
   const whole = simple ? a('Aviasales: туда-обратно ↗', as(`${p.O}${ddmm(p.out)}${p.A}${ddmm(p.ret)}${pax}`), 'btn alink') + a('Trip.com ↗', trip(p.O, p.A, p.out, p.ret), 'btn ghost alink')
     : a('Aviasales: весь маршрут ↗', as(`${p.O}${ddmm(p.out)}${p.A}-${p.D}${ddmm(p.ret)}${p.B}${pax}`), 'btn alink');
-  return form
+  return form + seg
     + card('Туда', avia.early ? ' · накануне тура' : '', p.out, p.O, p.A, p.fromL, p.ap.arr)
     + card('Обратно', '', p.ret, p.D, p.B, p.ap.dep, p.backL)
-    + `<div class="mact">${whole}</div>
+    + `<div class="mact">${whole}<button type="button" class="btn ghost alink" data-copy="avia" ${aviaText(t, r) ? '' : 'disabled'}>Скопировать для туриста</button></div>
     <div class="hint">${APRICES ? `Цены «от» — кэш Aviasales на ${esc(APRICES.updated.slice(0, 10).split('-').reverse().join('.'))}, время местное. Цена обычно без багажа — тариф с багажом и точная цена по ссылке «этот билет».` : 'Цены — на сайтах по ссылкам.'}${t.flight ? ` Ориентир со страницы тура: ${esc(t.flight)}.` : ''}</div>`;
+}
+/* «прямых нет» пишем, только если направление на эту дату собрано (есть обычная цена) и запрос прямых не падал */
+function noDirect(o, d, date, direct){
+  if (!direct) return false;
+  const k = `${o}-${d}`;
+  return !!(APRICES.prices && APRICES.prices[k] && APRICES.prices[k][isoD(date)]) && !(APRICES.direct_err || []).includes(k);
+}
+/* Текст про перелёт для туриста — то же, что в карточках «Туда» / «Обратно» при выбранном «Все» / «Только прямые» */
+function aviaText(t, r){
+  if (!r) return '';
+  const p = aviaPlan(t, r);
+  if (!p.O || !p.B || !p.A || !p.D) return '';
+  const direct = hasDirect() && !!avia.direct;
+  const arrive = s => String(s).replace(/ \+(\d+)$/, (_, n) => n === '1' ? ' (на следующий день)' : ` (через ${n} дн.)`);
+  const leg = (h, d, o, de, fromN, toN) => {
+    const x = ticketInfo(o, de, d, direct), head = `${h}, ${dShow(d)}: ${fromN} → ${toN}`;
+    if (!x) return noDirect(o, de, d, direct) ? head + ' — прямых рейсов на эту дату нет' : '';   /* нет цены в кэше — строку не пишем */
+    const num = x.f || x.a || '', via = x.via.length ? ` (${x.via.join(', ')})` : '';
+    const how = x.t ? `рейс${num ? ' ' + num : ''} ${x.t > 1 ? 'с пересадками' : 'с пересадкой'}${via}` : `прямой рейс${num ? ' ' + num : ''}`;
+    return [head, how, x.d ? 'вылет ' + x.d : '', x.r ? 'прилёт ' + arrive(x.r) : '', x.hrs ? x.hrs + ' в пути' : '',
+      'от ' + fmtRub(x.p) + ' на человека' + (x.bag ? ' (' + x.bag.split(' · ')[0] + ')' : '')].filter(Boolean).join(', ');
+  };
+  const legs = [leg('Туда', p.out, p.O, p.A, p.fromL, p.ap.arr), leg('Обратно', p.ret, p.D, p.B, p.ap.dep, p.backL)].filter(Boolean);
+  if (!legs.length || !APRICES) return '';
+  return `✈ Перелёт — цены на ${APRICES.updated.slice(0, 10).split('-').reverse().join('.')}, время местное:\n` + legs.join('\n');
 }
 function saveAvia(){ try { localStorage.setItem('podbor-avia', JSON.stringify(avia)); } catch(_){} }
 
@@ -1108,6 +1149,14 @@ function onAvia(e){
 }
 document.addEventListener('change', onAvia);
 document.addEventListener('click', e => {
+  const sw = e.target.closest('#avall, #avdir');
+  if (sw){   /* «Все» / «Только прямые»: перерисовываем только блок перелёта — прокрутка страницы не меняется */
+    const on = sw.id === 'avdir'; if (!!avia.direct === on || !current) return;
+    avia.direct = on; saveAvia();
+    $('#avmini').innerHTML = aviaMini(current, currentRow);
+    const b = $('#' + sw.id); if (b) b.focus({preventScroll:true});
+    return;
+  }
   if (!e.target.closest('#avmore')) return;
   avia.more = !avia.more; saveAvia();
   $('#avmini').innerHTML = aviaMini(current, currentRow);
