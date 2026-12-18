@@ -416,7 +416,8 @@ function short(line, max = 64, withDetail = true, cut = /\s\(|;|\. |: /){
   return s.replace(/\s+(на протяжении\s+)?(всего|всей|всех|весь)$/i, '').replace(/[:,—\-\s]+$/, '').replace(/\.$/,'');
 }
 const lc = s => s ? s[0].toLowerCase()+s.slice(1) : s;
-const REFUND = /возврат|отмен|удерж|невыезд/i;  // условия возврата — не схема оплаты
+const REFUND = /(?<!не)возврат|отмен|удерж|невыезд/i;  // условия возврата — не схема оплаты («невозвратная сумма» в строке платежа — это платёж)
+const PCT = /(?<![\d.,])(?<!\+\s?)(\d+)\s*%/g;  // доля платежа; «+2%» к курсу — не платёж
 const payLines = t => bullets(t.payment).filter(l=>/%/.test(l) && !REFUND.test(l));
 // --- рубли: курс ЦБ на сегодня; у туров Влада — продажа $ в ТБанке + 2% (решение пользователя 06.11.2026) ---
 const CASH = /наличн|в долларах|на месте|при встрече|по прибыти|в аэропорту|в день начала/i;
@@ -434,7 +435,7 @@ function payPlan(t, r){
   if(!r || !r.price) return [];
   const out = [], allRub = /все платежи[^.\n]*рубл/i.test(t.payment);  // Влад: «все платежи конвертируются в рубли»
   payLines(t).forEach(line => {
-    const ms = [...line.matchAll(/(\d+)\s*%/g)];
+    const ms = [...line.matchAll(PCT)];
     ms.forEach((m, i) => {
       const seg = line.slice(m.index, i+1 < ms.length ? ms[i+1].index : undefined);
       const pct = +m[1], usd = r.price * pct / 100, cash = !allRub && CASH.test(seg) && !/рубл/i.test(seg);
@@ -452,7 +453,7 @@ function payPlan(t, r){
 const payAmt = p => p.cash ? `${usdTxt(p.usd)} наличными на месте` : p.rate ? `${rubTxt(p.usd * p.rate.v)} (${usdTxt(p.usd)})` : usdTxt(p.usd);
 // сумма в скобках к строке порядка оплаты: «$340,5 ≈ 27 851 ₽», наличные — только в $
 const payNote = p => p.cash ? `${usdTxt(p.usd)} наличными` : p.rate ? `${usdTxt(p.usd)} ≈ ${rubTxt(p.usd * p.rate.v)}` : usdTxt(p.usd);
-const percents = t => [...new Set((payLines(t).join(' ').match(/\d+\s*%/g)||[]).map(x=>x.replace(/\s/,'')))];
+const percents = t => [...new Set([...payLines(t).join(' ').matchAll(PCT)].map(m=>m[1]+'%'))];
 const exclShort = t => { const m = (t.intro||'').match(/Вс[её] включено[^\n.]*/); return m ? m[0].trim() : (bullets(t.excluded).length ? 'Не входит: '+bullets(t.excluded).slice(0,3).map(l=>lc(short(l,40,false))).join(', ') : ''); };
 
 // Ручные данные (extra.js) или — для нового тура / изменившейся программы — автодописанные Claude (data.json → auto)
