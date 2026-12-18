@@ -896,6 +896,7 @@ function aviaText(t, r){
   const p = aviaPlan(t, r);
   if (!p.O || !p.B || !p.A || !p.D) return '';
   const direct = hasDirect() && !!avia.direct;
+  const ad = Math.max(1, Math.min(9, +avia.ad || 1)), ch = Math.max(0, Math.min(8, +avia.ch || 0)), pax = String(ad) + (ch ? String(ch) : '');
   const arrive = s => String(s).replace(/ \+(\d+)$/, (_, n) => n === '1' ? ' (на следующий день)' : ` (через ${n} дн.)`);
   const leg = (h, d, o, de, fromN, toN) => {
     const x = ticketInfo(o, de, d, direct), head = `${h}, ${dShow(d)}: ${fromN} → ${toN}`;
@@ -903,7 +904,8 @@ function aviaText(t, r){
     const num = x.f || x.a || '', via = x.via.length ? ` (${x.via.join(', ')})` : '';
     const how = x.t ? `рейс${num ? ' ' + num : ''} ${x.t > 1 ? 'с пересадками' : 'с пересадкой'}${via}` : `прямой рейс${num ? ' ' + num : ''}`;
     return [head, how, x.d ? 'вылет ' + x.d : '', x.r ? 'прилёт ' + arrive(x.r) : '', x.hrs ? x.hrs + ' в пути' : '',
-      'от ' + fmtRub(x.p) + ' на человека' + (x.bag ? ' (' + x.bag.split(' · ')[0] + ')' : '')].filter(Boolean).join(', ');
+      'от ' + fmtRub(x.p) + ' на человека' + (x.bag ? ' (' + x.bag.split(' · ')[0] + ')' : '')].filter(Boolean).join(', ')
+      + '\nБилет: ' + (x.url || `https://www.aviasales.ru/search/${o}${ddmm(d)}${de}${pax}?marker=${TP_MARKER}`);
   };
   const legs = [leg('Туда', p.out, p.O, p.A, p.fromL, p.ap.arr), leg('Обратно', p.ret, p.D, p.B, p.ap.dep, p.backL)].filter(Boolean);
   if (!legs.length || !APRICES) return '';
