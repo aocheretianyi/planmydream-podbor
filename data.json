@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T00:26:52+00:00",
+ "generatedAt": "2026-12-18T05:51:48+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3818,12 +3818,12 @@
    "date": "2026-12-18"
   },
   "tbank": {
-   "sell": 89.1,
-   "at": "2026-12-18T00:26+00:00"
+   "sell": 89.2,
+   "at": "2026-12-18T05:51+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-18T00:27:01+00:00",
+  "at": "2026-12-18T05:52:02+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -4047,16 +4047,33 @@
      "unknown": 0
     }
    ],
-   "china-october2026|2027-10-14": [
+   "pekin-avatar-shanghai-8-dney|2027-05-10": [
     {
      "people": [
       {
        "g": "Ж",
-       "age": 48
+       "age": 49
       }
      ],
-     "unknown": 0
-    },
+     "unknown": 1
+    }
+   ],
+   "china-october2026-2|2027-03-27": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 50
+      },
+      {
+       "g": "Ж",
+       "age": 49
+      }
+     ],
+     "unknown": 3
+    }
+   ],
+   "china-october2026|2027-10-14": [
     {
      "people": [
       {
@@ -4093,32 +4110,15 @@
       }
      ],
      "unknown": 0
-    }
-   ],
-   "pekin-avatar-shanghai-8-dney|2027-05-10": [
+    },
     {
      "people": [
       {
        "g": "Ж",
-       "age": 49
+       "age": 48
       }
      ],
-     "unknown": 1
-    }
-   ],
-   "china-october2026-2|2027-03-27": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 50
-      },
-      {
-       "g": "Ж",
-       "age": 49
-      }
-     ],
-     "unknown": 3
+     "unknown": 0
     }
    ]
   }
