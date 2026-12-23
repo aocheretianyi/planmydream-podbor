@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T01:43:26+00:00",
+ "generatedAt": "2026-12-23T08:42:17+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -422,11 +422,6 @@
    "booklet": "https://read.bookflip.ru/v/019f2979-07b2-7269-9042-2373416a688a",
    "contract": [],
    "hotelsSheet": [
-    {
-     "start": "2026-12-21",
-     "end": "2026-12-28",
-     "text": "Пекин: https://www.trip.com/w/QMxY0Ub1tU2\nЧжанцзяцзе: https://www.trip.com/w/PZFfUuZtRV2\nШанхай: https://www.trip.com/w/DMfq4GcgSV2"
-    },
     {
      "start": "2027-01-03",
      "end": "2027-01-10",
@@ -900,11 +895,6 @@
    "booklet": "https://read.bookflip.ru/v/01a19673-91d0-7b1f-ac99-3c6a9f19ab1f",
    "contract": [],
    "hotelsSheet": [
-    {
-     "start": "2026-12-21",
-     "end": "2026-12-28",
-     "text": "Нет ссылок: Пекин, Сиань, Шанхай — отели 4+ (Mercure или аналогичные)"
-    },
     {
      "start": "2027-01-03",
      "end": "2027-01-10",
@@ -3798,12 +3788,12 @@
    "date": "2026-12-23"
   },
   "tbank": {
-   "sell": 87.85,
-   "at": "2026-12-23T01:43+00:00"
+   "sell": 86.6,
+   "at": "2026-12-23T08:42+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-23T01:43:35+00:00",
+  "at": "2026-12-23T08:42:27+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -4106,17 +4096,6 @@
      "unknown": 2
     }
    ],
-   "01a1e87c-84b6-7a1f-948c-f3a1cf74f526|2027-01-11": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 36
-      }
-     ],
-     "unknown": 3
-    }
-   ],
    "china-october2026-2|2027-03-27": [
     {
      "people": [
@@ -4127,6 +4106,17 @@
       {
        "g": "Ж",
        "age": 49
+      }
+     ],
+     "unknown": 3
+    }
+   ],
+   "01a1e87c-84b6-7a1f-948c-f3a1cf74f526|2027-01-11": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 36
       }
      ],
      "unknown": 3
