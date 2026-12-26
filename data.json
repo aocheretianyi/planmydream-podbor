@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T01:41:51+00:00",
+ "generatedAt": "2026-12-26T08:32:19+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3789,11 +3789,11 @@
   },
   "tbank": {
    "sell": 87.8,
-   "at": "2026-12-26T01:41+00:00"
+   "at": "2026-12-26T08:32+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-26T01:42:00+00:00",
+  "at": "2026-12-26T08:32:29+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -4063,17 +4063,6 @@
      "unknown": 0
     }
    ],
-   "pekin-avatar-shanghai-8-dney|2027-03-14": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 47
-      }
-     ],
-     "unknown": 6
-    }
-   ],
    "pekin-sian-shanhaj-8-dney|2027-04-26": [
     {
      "people": [
@@ -4131,6 +4120,17 @@
       }
      ],
      "unknown": 1
+    }
+   ],
+   "pekin-avatar-shanghai-8-dney|2027-03-14": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 47
+      }
+     ],
+     "unknown": 6
     }
    ],
    "pekin-avatar-shanghai-8-dney|2027-01-22": [
