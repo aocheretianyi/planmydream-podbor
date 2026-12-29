@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T11:31:17+00:00",
+ "generatedAt": "2026-12-29T19:53:08+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3652,27 +3652,18 @@
  ],
  "rates": {
   "cbr": {
-   "value": 81.9726,
-   "date": "2026-12-29"
+   "value": 82.081,
+   "date": "2026-12-30"
   },
   "tbank": {
-   "sell": 86.25,
-   "at": "2026-12-29T11:31+00:00"
+   "sell": 87.9,
+   "at": "2026-12-29T19:53+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-29T11:31:27+00:00",
+  "at": "2026-12-29T19:53:15+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 50
-      }
-     ],
-     "unknown": 1
-    },
     {
      "people": [
       {
@@ -3695,6 +3686,15 @@
      "people": [
       {
        "g": "Ж",
+       "age": 28
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
        "age": 32
       }
      ],
@@ -3704,82 +3704,10 @@
      "people": [
       {
        "g": "Ж",
-       "age": 28
-      }
-     ],
-     "unknown": 0
-    }
-   ],
-   "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 48
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 49
+       "age": 50
       }
      ],
      "unknown": 1
-    }
-   ],
-   "south-china-chendu-chuntsin-yansho-guanchgou|2027-03-21": [
-    {
-     "people": [
-      {
-       "g": "М",
-       "age": 45
-      }
-     ],
-     "unknown": 0
-    }
-   ],
-   "pekin-avatar-shanghai-8-dney|2027-05-15": [
-    {
-     "people": [
-      {
-       "g": "М",
-       "age": 57
-      },
-      {
-       "g": "Ж",
-       "age": 49
-      }
-     ],
-     "unknown": 0
-    }
-   ],
-   "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-06-04": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 38
-      }
-     ],
-     "unknown": 0
-    }
-   ],
-   "pekin-sian-shanhaj-8-dney|2027-04-26": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 70
-      },
-      {
-       "g": "Ж",
-       "age": 73
-      }
-     ],
-     "unknown": 0
     }
    ],
    "pekin-avatar-shanghai-8-dney|2027-03-06": [
@@ -3874,6 +3802,26 @@
      "unknown": 0
     }
    ],
+   "pekin_xian_avatar_shanghay|2027-04-03": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 61
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 60
+      }
+     ],
+     "unknown": 0
+    }
+   ],
    "pekin-zhangjiajie-fenghuang-furong-shanghai|2027-04-23": [
     {
      "people": [
@@ -3896,30 +3844,6 @@
      "unknown": 6
     }
    ],
-   "shenchzhen-avatar-furong-shanghai|2027-03-27": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 46
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 61
-      },
-      {
-       "g": "Ж",
-       "age": 62
-      }
-     ],
-     "unknown": 2
-    }
-   ],
    "china-october2026-2|2027-03-27": [
     {
      "people": [
@@ -3935,24 +3859,15 @@
      "unknown": 3
     }
    ],
-   "pekin_xian_avatar_shanghay|2027-04-03": [
+   "01a1e87c-84b6-7a1f-948c-f3a1cf74f526|2027-01-11": [
     {
      "people": [
       {
        "g": "Ж",
-       "age": 60
+       "age": 36
       }
      ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 61
-      }
-     ],
-     "unknown": 0
+     "unknown": 3
     }
    ],
    "sacura_mart_2027|2027-04-07": [
@@ -3964,17 +3879,6 @@
       }
      ],
      "unknown": 1
-    }
-   ],
-   "01a1e87c-84b6-7a1f-948c-f3a1cf74f526|2027-01-11": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 36
-      }
-     ],
-     "unknown": 3
     }
    ],
    "ponyat-zhejiang-shanghai-hangzhou-expedition|2027-03-11": [
@@ -4010,6 +3914,102 @@
       }
      ],
      "unknown": 1
+    }
+   ],
+   "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 48
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 49
+      }
+     ],
+     "unknown": 1
+    }
+   ],
+   "pekin-sian-shanhaj-8-dney|2027-04-26": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 70
+      },
+      {
+       "g": "Ж",
+       "age": 73
+      }
+     ],
+     "unknown": 0
+    }
+   ],
+   "pekin-avatar-shanghai-8-dney|2027-05-15": [
+    {
+     "people": [
+      {
+       "g": "М",
+       "age": 57
+      },
+      {
+       "g": "Ж",
+       "age": 49
+      }
+     ],
+     "unknown": 0
+    }
+   ],
+   "south-china-chendu-chuntsin-yansho-guanchgou|2027-03-21": [
+    {
+     "people": [
+      {
+       "g": "М",
+       "age": 45
+      }
+     ],
+     "unknown": 0
+    }
+   ],
+   "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-06-04": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 38
+      }
+     ],
+     "unknown": 0
+    }
+   ],
+   "shenchzhen-avatar-furong-shanghai|2027-03-27": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 61
+      },
+      {
+       "g": "Ж",
+       "age": 62
+      }
+     ],
+     "unknown": 2
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 46
+      }
+     ],
+     "unknown": 0
     }
    ]
   }
