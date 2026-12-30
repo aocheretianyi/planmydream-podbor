@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T01:18:15+00:00",
+ "generatedAt": "2026-12-30T08:33:42+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3656,12 +3656,12 @@
    "date": "2026-12-30"
   },
   "tbank": {
-   "sell": 87.8,
-   "at": "2026-12-30T01:18+00:00"
+   "sell": 86.75,
+   "at": "2026-12-30T08:33+00:00"
   }
  },
  "guests": {
-  "at": "2026-12-30T01:18:22+00:00",
+  "at": "2026-12-30T08:33:54+00:00",
   "groups": {
    "august-shanghai-avatar-8-dney|2027-04-12": [
     {
@@ -3802,26 +3802,6 @@
      "unknown": 0
     }
    ],
-   "pekin_xian_avatar_shanghay|2027-04-03": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 61
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 60
-      }
-     ],
-     "unknown": 0
-    }
-   ],
    "pekin-zhangjiajie-fenghuang-furong-shanghai|2027-04-23": [
     {
      "people": [
@@ -3916,6 +3896,26 @@
      "unknown": 1
     }
    ],
+   "pekin_xian_avatar_shanghay|2027-04-03": [
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 60
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 61
+      }
+     ],
+     "unknown": 0
+    }
+   ],
    "shanghai_zhujiajiao_zhangjiajie_furong_shenzhen|2027-03-15": [
     {
      "people": [
@@ -3993,6 +3993,15 @@
      "people": [
       {
        "g": "Ж",
+       "age": 46
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
        "age": 61
       },
       {
@@ -4001,15 +4010,6 @@
       }
      ],
      "unknown": 2
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 46
-      }
-     ],
-     "unknown": 0
     }
    ]
   }
