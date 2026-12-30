@@ -181,6 +181,7 @@ body.no-filters #filters, body.no-results #results{display:none}
 .who-warn{font-weight:500;font-size:12px;color:#b3261e;max-width:300px}
 @media (max-width:1200px){.who-pop{left:auto;right:-1px}} /* «Даты» — правая колонка в раскладке 2×2 */
 .more{border:0;background:none;color:var(--accent);font-size:12px;padding:3px 2px}
+.more.done{color:var(--ok)}
 .cheat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.35}
 .cell .muted{color:var(--muted);font-size:11.5px}
@@ -721,6 +722,28 @@ function paneHTML(t, r){
   return {rich:true, html:`<div class="pbar"><button class="icopy" data-copy="${tab}" title="Скопировать" aria-label="Скопировать"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/></svg></button><span class="hint">${esc(c.note)}</span></div><div class="ptext">${linkify(esc(c.text || '— не найдено'))}</div>`};
 }
 // Текст вкладки — он же копируется кнопкой. note — откуда данные.
+// Сообщение туристу со всеми открытыми датами: берём сообщение заезда с сайта и меняем строки, которые зависят от даты.
+// Цена и длительность одинаковые — остаются своими строками, разные — пишем у каждой даты.
+const MON_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+// «20–27 марта», «25 мая – 1 июня 2027»; заезд через Новый год — всегда с обоими годами
+function ruRange(a, b, year){
+  const d = (x, m, y) => x.getDate() + (m ? ' '+MON_GEN[x.getMonth()] : '') + (y ? ' '+x.getFullYear() : '');
+  if(a.getFullYear()!==b.getFullYear()) return d(a,1,1)+' – '+d(b,1,1);
+  return a.getMonth()===b.getMonth() ? d(a)+'–'+d(b,1,year) : d(a,1)+' – '+d(b,1,year);
+}
+function allDatesText(t){
+  const rows = t.open; if(!rows.length) return '';
+  const oneLen = new Set(rows.map(x=>x.days)).size===1, onePrice = new Set(rows.map(x=>x.price+'|'+(x.priceOld||''))).size===1;
+  const list = rows.map((x, i) => {   // даты через запятую, год — один раз, после последней даты этого года
+    const y = x.start.getFullYear(), next = rows[i+1], last = !next || next.start.getFullYear()!==y || next.end.getFullYear()!==y;
+    const extra = [oneLen ? '' : dayWord(x.days), onePrice ? '' : '$'+x.price+(x.priceOld?' вместо $'+x.priceOld:'')].filter(Boolean).join(', ');
+    return ruRange(x.start, x.end, last)+(extra ? ` (${extra})` : '');
+  }).join(', ');
+  const src = (rows.find(x=>x.priceOld) || rows[0]).message;   // в нём есть строка о сроке скидки, если скидка есть хоть у одной даты
+  return src.split('\n').flatMap(l => l.startsWith('📅') ? ['📅 Даты: '+list]
+    : l.startsWith('⏱') && !oneLen ? []
+    : l.startsWith('💰') && !onePrice ? ['💰 Стоимость указана за 1 человека при двухместном размещении'] : [l]).join('\n');
+}
 function copyable(k, t, r){
   const tight = x => (x||'').replace(/\n\s*\n+/g, '\n');  // без пустых строк между пунктами
   if(k==='inc') return {text:tight(t.included), note:'Что включено — со страницы тура'};
@@ -732,6 +755,7 @@ function copyable(k, t, r){
   }
   if(k==='prog'){ const c = contractText(t, r); return {text:c.text, note: c.contract ? 'Как в договоре (из таблицы)'+(c.redated?', даты пересчитаны под выбранный заезд':'') : 'В таблице нет расписания «как в договоре» — программа с сайта'}; }
   if(k==='avia') return {text:aviaText(t, r), note:''};
+  if(k==='msgall') return {text:allDatesText(t), note:''};
   if(k==='msg') return r ? {text:r.message, note:`Для заезда ${fmtD(r.start)}–${fmtD(r.end)}, данные — с сайта`} : {text:'', note:'Нет открытых дат'};
   if(k==='hotels'){
     const list = t.hotelsSheet || [], key = r ? iso(r.start)+'_'+iso(r.end) : '';
@@ -955,7 +979,7 @@ function renderDetail(keepScroll){
       <div class="price"><b>${r?priceTxt(r.price):priceTxt(t.price)}</b>${r&&r.priceOld?`<s>$${r.priceOld}</s>`:''}<div class="pp">за 1 чел. в 2-местном</div><div>${t.single?'подселим · сингл +'+esc(t.single):'подселим, если один'}</div></div>
     </div>
     ${t.extra.note?`<div class="note">⚠︎ ${esc(t.extra.note)}</div>`:''}
-    <div class="dates">${visibleDates(t, r).map(x=>`<button class="date ${x===r?'on':''} ${!x.open?'full':''} ${state.months.size&&[...x.months].some(m=>state.months.has(m))?'match':''}" data-i="${t.rows.indexOf(x)}" ${!x.open?'disabled':''} title="${x.days} дн. · $${x.price}">${fmtD(x.start)}–${fmtD(x.end)}<small>${new Set(t.rows.map(y=>y.days)).size>1?x.days+' дн. · ':''}${seatsTxt(x)}${(n=>n?' · 👥'+n:'')(paidIn(GUESTS[t.slug+'|'+iso(x.start)]))}</small></button>`).join('') || '<span class="hint">Ближайших заездов на сайте нет</span>'}${hiddenDates(t, r)?`<button class="more" id="moredates">${showAllDates?'Свернуть даты':'ещё '+hiddenDates(t, r)+' дат'}</button>`:''}</div>
+    <div class="dates">${visibleDates(t, r).map(x=>`<button class="date ${x===r?'on':''} ${!x.open?'full':''} ${state.months.size&&[...x.months].some(m=>state.months.has(m))?'match':''}" data-i="${t.rows.indexOf(x)}" ${!x.open?'disabled':''} title="${x.days} дн. · $${x.price}">${fmtD(x.start)}–${fmtD(x.end)}<small>${new Set(t.rows.map(y=>y.days)).size>1?x.days+' дн. · ':''}${seatsTxt(x)}${(n=>n?' · 👥'+n:'')(paidIn(GUESTS[t.slug+'|'+iso(x.start)]))}</small></button>`).join('') || '<span class="hint">Ближайших заездов на сайте нет</span>'}${hiddenDates(t, r)?`<button class="more" id="moredates">${showAllDates?'Свернуть даты':'ещё '+hiddenDates(t, r)+' дат'}</button>`:''}${t.open.length>1?'<button class="more" data-copy="msgall">Скопировать сообщение со всеми датами</button>':''}</div>
     ${r?tourWhoHTML(t, r):''}
     <div class="cheat">
       <div class="cell"><i>Цена</i><b>${r?priceTxt(r.price):'—'}</b> за 1 чел. при 2-местном (подселим)${t.single?`<br>сингл +${esc(t.single)}`:''}</div>
@@ -1129,8 +1153,8 @@ document.addEventListener('click', e => {
   if(fold){ document.querySelectorAll('#pane details').forEach(d => d.open = fold.dataset.fold==='open'); return; }
   const cp = e.target.closest('[data-copy]');
   if(cp && !cp.disabled){
-    const text = copyable(cp.dataset.copy, current, currentRow).text, icon = cp.classList.contains('icopy'), label = cp.innerHTML;
-    const ok = () => { if(icon) cp.title='Скопировано'; else cp.textContent='Скопировано ✓'; cp.classList.add('done'); setTimeout(()=>{cp.innerHTML=label;cp.title='Скопировать';cp.classList.remove('done');},1800); };
+    const text = copyable(cp.dataset.copy, current, currentRow).text, icon = cp.classList.contains('icopy'), label = cp.innerHTML, title = cp.title;
+    const ok = () => { if(icon) cp.title='Скопировано'; else cp.textContent='Скопировано ✓'; cp.classList.add('done'); setTimeout(()=>{cp.innerHTML=label;cp.title=title;cp.classList.remove('done');},1800); };
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(ok).catch(()=>{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); });
     return;
   }
