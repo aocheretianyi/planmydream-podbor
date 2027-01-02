@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:49:25+00:00",
+ "generatedAt": "2027-01-02T02:38:26+00:00",
  "source": "planmydream.ru (каталог + страницы туров)",
  "tours": [
   {
@@ -3846,59 +3846,12 @@
   },
   "tbank": {
    "sell": 89.2,
-   "at": "2027-01-01T21:49+00:00"
+   "at": "2027-01-02T02:38+00:00"
   }
  },
  "guests": {
-  "at": "2027-01-01T21:49:32+00:00",
+  "at": "2027-01-02T02:38:34+00:00",
   "groups": {
-   "august-shanghai-avatar-8-dney|2027-04-12": [
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 35
-      }
-     ],
-     "unknown": 1
-    },
-    {
-     "people": [
-      {
-       "g": "М",
-       "age": 62
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 28
-      }
-     ],
-     "unknown": 0
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 32
-      }
-     ],
-     "unknown": 1
-    },
-    {
-     "people": [
-      {
-       "g": "Ж",
-       "age": 50
-      }
-     ],
-     "unknown": 1
-    }
-   ],
    "pekin-zhangjiajie-fenghuang-furong-shanghai|2027-05-25": [
     {
      "people": [
@@ -3997,6 +3950,53 @@
       {
        "g": "Ж",
        "age": 51
+      }
+     ],
+     "unknown": 1
+    }
+   ],
+   "august-shanghai-avatar-8-dney|2027-04-12": [
+    {
+     "people": [
+      {
+       "g": "М",
+       "age": 62
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 28
+      }
+     ],
+     "unknown": 0
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 32
+      }
+     ],
+     "unknown": 1
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 50
+      }
+     ],
+     "unknown": 1
+    },
+    {
+     "people": [
+      {
+       "g": "Ж",
+       "age": 35
       }
      ],
      "unknown": 1
